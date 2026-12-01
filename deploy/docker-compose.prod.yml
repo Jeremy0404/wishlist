@@ -65,7 +65,7 @@ services:
       start_period: 5s
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     mem_limit: 256m
     restart: unless-stopped
     environment:
