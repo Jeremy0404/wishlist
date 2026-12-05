@@ -27,7 +27,7 @@ const visible = computed<Toast[]>(() =>
           :key="toast.id"
           data-test="toast"
           :data-kind="toast.kind || 'info'"
-          class="flex min-w-56 max-w-sm items-start gap-3 rounded-pill px-4 py-2 text-control text-on-fill shadow-md"
+          class="flex min-w-56 max-w-sm items-center gap-3 rounded-pill px-4 py-2 text-control text-on-fill shadow-md"
           :class="{
             'bg-accent-2-600': toast.kind === 'success',
             'bg-danger': toast.kind === 'error',
