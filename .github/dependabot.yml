@@ -46,6 +46,9 @@ updates:
       default-days: 7
     ignore:
       - dependency-name: "mcr.microsoft.com/playwright"
+      # A stateful major needs a data migration, moved by hand.
+      - dependency-name: "*postgres"
+        update-types: ["version-update:semver-major"]
     groups:
       docker-compose-minor-and-patch:
         update-types:
