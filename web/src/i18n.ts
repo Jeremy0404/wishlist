@@ -100,7 +100,14 @@ const fr = {
     save: "Enregistrer",
     cancel: "Annuler",
     print: "Imprimer ma liste",
+    news: "Quoi de neuf",
     logout: "Se déconnecter",
+  },
+  news: {
+    title: "Quoi de neuf ?",
+    lead: "Depuis ta dernière visite, il y a un peu de nouveau dans l’appli.",
+    close: "Super, merci !",
+    entries: {},
   },
   invite: {
     action: "Inviter un proche",

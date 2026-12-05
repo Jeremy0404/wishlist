@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 
 import adminRoutes from "./routes/admin.js";
+import newsRoutes from "./routes/news.js";
 import authRoutes from "./routes/auth.js";
 import familyRoutes from "./routes/family.js";
 import wishlistRoutes from "./routes/wishlist.js";
@@ -87,6 +88,7 @@ app.use("/families", familyRoutes);
 
 app.use("/wishlists", wishlistRoutes);
 app.use("/admin", adminRoutes);
+app.use("/news", newsRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

@@ -17,6 +17,13 @@ One task = one branch = one PR.
 
 `main` is protected: changes land through PRs, never direct pushes.
 
+### "Quoi de neuf"
+
+A change the family can see on screen comes with an entry in `web/src/news/entries.ts`, in the same
+PR: its id and release day there, a title and one or two short, warm sentences under
+`news.entries.<id>` in `web/src/i18n.ts`, no emoji. Fixes nobody notices get no entry. Each person
+sees an entry once, on their next visit after the release.
+
 ## Local checks (same as CI)
 
 Each package is installed and checked on its own — there is no root workspace.
