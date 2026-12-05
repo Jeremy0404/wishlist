@@ -78,7 +78,7 @@ import PageMessage from "../components/ui/PageMessage.vue";
 import PageHeader from "../components/PageHeader.vue";
 import GiftFilters from "../components/wishlist/GiftFilters.vue";
 import PersonWishlistItem from "../components/wishlist/PersonWishlistItem.vue";
-import { useToasts } from "../components/ui/useToasts";
+import { DISMISS_ACTION_AFTER_MS, useToasts } from "../components/ui/useToasts";
 import { useAuth } from "../stores/auth.ts";
 import { toneFor } from "../utils/tones";
 import type { GiftFilter, ViewedItem } from "../types.ts";
@@ -160,7 +160,10 @@ async function act(id: string, request: () => Promise<void>) {
 function reserve(item: ViewedItem) {
   return act(item.id, async () => {
     await api.reserve(item.id);
-    push(t("toast.giving", { title: item.title }), "success");
+    push(t("toast.giving", { title: item.title }), "success", DISMISS_ACTION_AFTER_MS, {
+      label: t("toast.undo"),
+      run: () => unreserve(item.id),
+    });
   });
 }
 

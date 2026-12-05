@@ -77,6 +77,27 @@ test("someone else's list offers Je l’offre and reserving works at phone width
   await expect(card.locator('[data-test="wishlist-status"]')).toHaveText("Tu l’offres");
 });
 
+test("a wish's details open at phone width and Je l’offre works from there", async ({
+  browser,
+}) => {
+  const { viewer, gift, ownerId } = await familyWithOwnerAndViewer(
+    browser,
+    "Phone Detail Family",
+  );
+
+  await viewer.goto(`/wishlists/${ownerId}`);
+  const card = viewer.locator(`[data-test="wishlist-item"][data-id="${gift.id}"]`);
+  await card.locator('[data-test="item-open"]').tap();
+
+  const offer = viewer.locator('[data-test="sheet"] [data-test="item-detail-reserve"]');
+  await expect(offer).toBeInViewport();
+  await offer.tap();
+
+  await expect(viewer.locator('[data-test="sheet"]')).toHaveCount(0);
+  await expect(card.locator('[data-test="wishlist-status"]')).toHaveText("Tu l’offres");
+  await expect(viewer.locator('[data-test="toast-action"]')).toBeInViewport();
+});
+
 test("the bottom navigation moves between the own list and the family", async ({
   browser,
 }) => {

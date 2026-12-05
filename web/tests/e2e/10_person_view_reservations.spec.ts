@@ -50,7 +50,9 @@ test("person view renders every reservation state and the counter", async ({
   await expect(card(otherItem.id).locator('[data-test="wishlist-status"]')).toHaveText(
     "Quelqu’un s’en occupe déjà",
   );
-  await expect(card(otherItem.id).locator("button")).toHaveCount(0);
+  await expect(
+    card(otherItem.id).locator('[data-test="wishlist-reserve"], [data-test="wishlist-unreserve"]'),
+  ).toHaveCount(0);
 
   // Open -> "Je l'offre" -> the viewer is giving it
   await expect(card(mineItem.id).locator('[data-test="wishlist-reserve"]')).toHaveText(

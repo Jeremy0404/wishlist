@@ -11,17 +11,18 @@ const props = withDefaults(
     icon?: boolean;
     block?: boolean;
     to?: string;
+    href?: string;
     type?: "button" | "submit" | "reset";
   }>(),
   { variant: "ghost", type: "button" },
 );
 
 const VARIANT_CLASSES = {
-  primary: "bg-accent text-on-fill",
+  primary: "border-transparent bg-accent text-on-fill",
   secondary: "border-neutral-400",
-  danger: "bg-danger text-danger-on",
-  ghost: "text-accent",
-  "ghost-danger": "text-ink/70",
+  danger: "border-transparent bg-danger text-danger-on",
+  ghost: "border-transparent text-accent",
+  "ghost-danger": "border-transparent text-ink/70",
 };
 
 const VARIANT_FEEDBACK = {
@@ -36,7 +37,7 @@ const VARIANT_FEEDBACK = {
 const inert = computed(() => props.disabled || props.loading);
 
 const classes = computed(() => [
-  "pressable inline-flex items-center justify-center gap-2 rounded-md border border-transparent font-semibold text-control text-ink no-underline",
+  "pressable inline-flex items-center justify-center gap-2 rounded-md border font-semibold text-control text-ink no-underline",
   props.icon
     ? "h-9 w-9 p-0"
     : props.variant === "ghost"
@@ -53,6 +54,9 @@ const classes = computed(() => [
     <Spinner v-if="loading" />
     <slot />
   </RouterLink>
+  <a v-else-if="href" :href="href" target="_blank" rel="noreferrer" :class="classes">
+    <slot />
+  </a>
   <button v-else :type="type" :disabled="disabled || loading" :class="classes">
     <Spinner v-if="loading" />
     <slot />

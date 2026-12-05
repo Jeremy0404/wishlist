@@ -107,7 +107,12 @@ const fr = {
     title: "Quoi de neuf ?",
     lead: "Depuis ta dernière visite, il y a un peu de nouveau dans l’appli.",
     close: "Super, merci !",
-    entries: {},
+    entries: {
+      itemSheet: {
+        title: "Voir une envie en détail",
+        body: "Touche le nom d’une envie pour voir sa photo en grand, sa note en entier et le lien vers le site. Et si tu appuies sur « Je l’offre » par erreur, un bouton « Annuler » apparaît en bas de l’écran.",
+      },
+    },
   },
   invite: {
     action: "Inviter un proche",
@@ -210,8 +215,8 @@ const fr = {
     giving: "Tu l’offres",
     cancel: "Annuler",
     takenByOther: "Quelqu’un s’en occupe déjà",
-    link: "Voir la page",
-    photo: "Agrandir la photo de « {title} »",
+    details: "Voir le détail de « {title} »",
+    openSite: "Voir sur le site",
     filters: {
       label: "Filtrer les envies",
       all: "Toutes",
@@ -335,6 +340,7 @@ const fr = {
     removed: "Retiré de ta liste",
     giving: "C’est noté, tu t’occupes de « {title} »",
     notGiving: "C’est annulé",
+    undo: "Annuler",
     justTaken: "Quelqu’un vient de réserver cette envie",
     updated: "C’est enregistré",
     error: "Une erreur est survenue.",
