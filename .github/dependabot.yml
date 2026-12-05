@@ -45,7 +45,8 @@ updates:
     cooldown:
       default-days: 7
     ignore:
-      - dependency-name: "mcr.microsoft.com/playwright"
+      # Must match @playwright/test; Dependabot names this image "playwright", without its registry.
+      - dependency-name: "*playwright"
       # A stateful major needs a data migration, moved by hand.
       - dependency-name: "*postgres"
         update-types: ["version-update:semver-major"]
