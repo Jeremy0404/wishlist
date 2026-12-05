@@ -53,7 +53,7 @@ test("a placeholder keeps its colour when another wish is removed", async ({ pag
   await expect(placeholder).toHaveAttribute("class", before!);
 });
 
-test("a wish's photo opens larger on someone's list", async ({ browser }) => {
+test("a wish's photo shows larger in its details on someone's list", async ({ browser }) => {
   const { owner, viewer, ownerId } = await ownerAndViewer(browser);
   const created = await owner.request.post("/api/wishlists/me/items", {
     multipart: {
@@ -66,7 +66,7 @@ test("a wish's photo opens larger on someone's list", async ({ browser }) => {
 
   await viewer.goto(`/wishlists/${ownerId}`);
   const card = viewer.locator(`[data-test="wishlist-item"][data-id="${wish.id}"]`);
-  await card.locator('[data-test="item-photo-open"]').click();
+  await card.locator('[data-test="item-open"]').click();
 
   const sheet = viewer.locator('[data-test="sheet"]');
   await expect(sheet).toContainText("Vase en grès");

@@ -8,6 +8,11 @@ const { t } = useI18n();
 const { items, clear } = useToasts();
 
 // Filter in script so there's no v-if on the v-for node (avoids the union-type bug)
+function runAction(toast: Toast) {
+  clear(toast.id);
+  toast.action?.run();
+}
+
 const visible = computed<Toast[]>(() =>
   items.value.filter((t) => !!t.text && String(t.text).trim().length > 0),
 );
@@ -41,6 +46,15 @@ const visible = computed<Toast[]>(() =>
           <div class="flex-1 wrap-break-word">
             {{ toast.text }}
           </div>
+          <button
+            v-if="toast.action"
+            type="button"
+            data-test="toast-action"
+            class="pressable -my-2 min-h-11 flex-none rounded-pill px-3 font-semibold underline underline-offset-4 hover:bg-on-fill/15 active:bg-on-fill/25"
+            @click="runAction(toast)"
+          >
+            {{ toast.action.label }}
+          </button>
           <button
             type="button"
             data-test="toast-dismiss"

@@ -29,7 +29,7 @@ async function familyLists(browser: Browser, wishes: typeof WISHES) {
 
 function titles(page: Page) {
   return page.locator('[data-test="wishlist-item"]').evaluateAll((cards) =>
-    cards.map((card) => card.querySelector("span.min-w-0")?.textContent?.trim()),
+    cards.map((card) => card.querySelector('[data-test="item-title"]')?.textContent?.trim()),
   );
 }
 

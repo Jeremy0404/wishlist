@@ -1,56 +1,43 @@
 <template>
   <div class="flex flex-col gap-3 px-1 py-4">
-    <div class="flex items-start gap-3.5">
-      <button
-        v-if="photoSrc"
-        type="button"
-        class="pressable flex-none rounded-md"
-        :aria-label="t('view.photo', { title: item.title })"
-        data-test="item-photo-open"
-        @click="photoOpen = true"
-      >
-        <ItemTile :image-url="item.image_url" :tone="tileTone" />
-      </button>
-      <ItemTile v-else :image-url="item.image_url" :tone="tileTone" />
-      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+    <button
+      type="button"
+      class="pressable -m-1 flex min-h-11 items-start gap-3.5 rounded-md p-1 text-left hover:bg-ink/7 active:bg-ink/14"
+      :aria-label="t('view.details', { title: item.title })"
+      data-test="item-open"
+      @click="detailOpen = true"
+    >
+      <ItemTile :image-url="item.image_url" :tone="tileTone" />
+      <span class="flex min-w-0 flex-1 flex-col gap-0.5">
         <span
           class="flex items-center gap-1.5 font-semibold"
           :class="state === 'other' && 'text-muted'"
         >
-          <span class="min-w-0">{{ item.title }}</span>
+          <span class="min-w-0" data-test="item-title">{{ item.title }}</span>
           <template v-if="isFavorite(item.priority)">
             <Icon name="heart" :size="16" class="fill-current text-accent" />
             <span class="sr-only">{{ t("item.favorite") }}</span>
           </template>
+          <Icon name="chevronRight" :size="18" class="ml-auto flex-none text-muted" />
         </span>
         <span v-if="price" class="text-caption font-semibold" data-test="wishlist-price">
           {{ price }}
         </span>
-        <p
+        <span
           v-if="item.notes"
-          class="mb-0 whitespace-pre-line text-caption"
+          class="line-clamp-2 whitespace-pre-line text-caption"
           data-test="wishlist-notes"
         >
           {{ item.notes }}
-        </p>
-        <a
-          v-if="item.url"
-          :href="item.url"
-          target="_blank"
-          rel="noreferrer"
-          class="inline-flex items-center gap-1 self-start text-caption font-semibold hover:text-accent-800 hover:underline active:text-accent-900"
-        >
-          {{ t("view.link") }}
-          <Icon name="externalLink" :size="14" />
-        </a>
-      </div>
-    </div>
+        </span>
+      </span>
+    </button>
 
     <div class="pl-[66px]">
       <Button
         v-if="state === 'open'"
-        variant="primary"
-        class="min-h-11 px-5"
+        variant="secondary"
+        class="min-h-11"
         :loading="busy"
         data-test="wishlist-reserve"
         @click="emit('reserve')"
@@ -87,14 +74,15 @@
       </span>
     </div>
 
-    <Sheet :open="photoOpen" :title="item.title" @close="photoOpen = false">
-      <img
-        :src="photoSrc ?? undefined"
-        :alt="item.title"
-        data-test="item-photo-large"
-        class="max-h-[60dvh] w-full rounded-md object-contain"
-      />
-    </Sheet>
+    <ItemDetailSheet
+      :open="detailOpen"
+      :item="item"
+      :state="state"
+      :busy="busy"
+      @close="detailOpen = false"
+      @reserve="reserveFromSheet"
+      @unreserve="unreserveFromSheet"
+    />
   </div>
 </template>
 
@@ -103,9 +91,9 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import Button from "../ui/Button.vue";
 import Icon from "../ui/Icon.vue";
+import ItemDetailSheet from "./ItemDetailSheet.vue";
 import ItemTile from "./ItemTile.vue";
-import Sheet from "../ui/Sheet.vue";
-import { itemImageSrc } from "../../utils/image";
+import { offerState } from "./offerState";
 import { fmtEUR } from "../../utils/money";
 import { isFavorite } from "../../utils/favorite";
 import { QUIET_TONE } from "../../utils/tones";
@@ -125,16 +113,23 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 
-const state = computed(() => {
-  if (!props.item.reserved) return "open";
-  return props.item.reserver_user_id === props.viewerId ? "mine" : "other";
-});
+const state = computed(() => offerState(props.item, props.viewerId));
 
 const price = computed(() =>
   props.item.price_eur != null ? fmtEUR.format(props.item.price_eur) : "",
 );
 
 const tileTone = computed(() => (state.value === "other" ? QUIET_TONE : props.tone));
-const photoSrc = computed(() => itemImageSrc(props.item.image_url));
-const photoOpen = ref(false);
+const detailOpen = ref(false);
+
+/** The sheet closes on an offer so the toast and its "Annuler" are not hidden behind it. */
+function reserveFromSheet() {
+  detailOpen.value = false;
+  emit("reserve");
+}
+
+function unreserveFromSheet() {
+  detailOpen.value = false;
+  emit("unreserve");
+}
 </script>

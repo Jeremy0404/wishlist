@@ -18,6 +18,9 @@ async function stubMagicLinkSession(page: Page, created: boolean) {
   await page.route("**/api/wishlists/me", (route) =>
     route.fulfill({ json: { items: [] } }),
   );
+  await page.route("**/api/news/seen", (route) =>
+    route.fulfill({ json: { seenUntil: new Date().toISOString() } }),
+  );
 }
 
 test("asking for a link from an invite sends the invite along", async ({ page }) => {
