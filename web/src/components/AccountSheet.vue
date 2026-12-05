@@ -11,6 +11,7 @@ import { useToasts } from "./ui/useToasts";
 import { usePrintList } from "../composables/usePrintList";
 import { api } from "../services/api";
 import { useAuth } from "../stores/auth";
+import { useNews } from "../news/useNews";
 import type { OwnItem } from "../types.ts";
 import { errorMessage } from "../utils/errors";
 
@@ -20,6 +21,7 @@ const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
 const { push } = useToasts();
 const auth = useAuth();
+const news = useNews();
 const router = useRouter();
 const { printing, print } = usePrintList();
 
@@ -64,6 +66,11 @@ async function saveName() {
 
 async function onPrint() {
   await print(items.value);
+}
+
+function onNews() {
+  emit("close");
+  news.showLatest();
 }
 
 async function onAdmin() {
@@ -150,6 +157,17 @@ async function onLogout() {
         >
           <Icon name="printer" :size="22" class="text-muted" />
           {{ t("account.print") }}
+        </button>
+      </li>
+      <li v-if="news.hasAny" class="border-b border-divider">
+        <button
+          type="button"
+          class="account-row"
+          data-test="account-news"
+          @click="onNews"
+        >
+          <Icon name="bell" :size="22" class="text-muted" />
+          {{ t("account.news") }}
         </button>
       </li>
       <li v-if="auth.isAdmin" class="border-b border-divider">

@@ -167,6 +167,14 @@ export const api = {
   updateMyName: (name: string) =>
     request<User>("/auth/me", { method: "PATCH", body: { name } }),
 
+  // --- News ---
+  newsSeenUntil: async () =>
+    new Date((await request<{ seenUntil: string }>("/news/seen")).seenUntil),
+  markNewsSeen: async () =>
+    new Date(
+      (await request<{ seenUntil: string }>("/news/seen", { method: "POST" })).seenUntil,
+    ),
+
   // --- Family ---
   getMyFamily: async () => {
     const fam = await request<Family | null>("/families/me");
