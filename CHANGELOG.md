@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.8.0](https://github.com/Jeremy0404/wishlist/compare/v0.7.1...v0.8.0) (2026-12-05)
+
+
+### Features
+
+* open a relative's wish in a detail sheet ([#188](https://github.com/Jeremy0404/wishlist/issues/188)) ([156af04](https://github.com/Jeremy0404/wishlist/commit/156af042fb0be0d3f17c8a3db470a74d6a31ab98))
+* tell relatives what changed since their last visit ([#185](https://github.com/Jeremy0404/wishlist/issues/185)) ([c0122ee](https://github.com/Jeremy0404/wishlist/commit/c0122eedf0cd7f3c89a9793302f655e22ec8e572))
+
+
+### Bug Fixes
+
+* back up the uploads volume Compose actually mounts ([#170](https://github.com/Jeremy0404/wishlist/issues/170)) ([286448f](https://github.com/Jeremy0404/wishlist/commit/286448fcb3ac608738194d179e129337a06d3f74))
+
+
+### Miscellaneous
+
+* **deps:** apply the December Docker and Actions updates ([#184](https://github.com/Jeremy0404/wishlist/issues/184)) ([fd2e70f](https://github.com/Jeremy0404/wishlist/commit/fd2e70fe1237899b100247509cfe826ad5a3deb7))
+* **deps:** apply the security updates of 2026-12-05 ([#186](https://github.com/Jeremy0404/wishlist/issues/186)) ([c58cde6](https://github.com/Jeremy0404/wishlist/commit/c58cde60a0cda564dd11e9a2f48f89e91df778ac))
+* **deps:** bump the npm-minor-and-patch group across 2 directories with 19 updates ([#179](https://github.com/Jeremy0404/wishlist/issues/179)) ([7d69b06](https://github.com/Jeremy0404/wishlist/commit/7d69b06f3caaebacb4b6db3837f45b2a1730bdf5))
+* ignore Postgres major updates in Dependabot ([#178](https://github.com/Jeremy0404/wishlist/issues/178)) ([298b171](https://github.com/Jeremy0404/wishlist/commit/298b1715b4713d9673a5d105dc311794b0c705f7))
+
 ## [0.7.1](https://github.com/Jeremy0404/wishlist/compare/v0.7.0...v0.7.1) (2026-11-14)
 
 
