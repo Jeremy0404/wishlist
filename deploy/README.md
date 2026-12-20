@@ -70,6 +70,11 @@ Exploits on, Websockets off, Let's Encrypt cert with Force SSL + HTTP/2 + HSTS.
 
 The loopback port is only for host-local health checks (`rollback.sh`) and debugging.
 
+A request therefore crosses two proxies before the API: NPM, then the `web` nginx. The API trusts
+exactly that many `X-Forwarded-For` entries (`TRUST_PROXY_HOPS`, default `2`), so the per-IP login
+rate limit keys on the real client and a forged header cannot reset it. If the chain changes (a CDN
+in front of NPM, or NPM pointed straight at the API), update `TRUST_PROXY_HOPS` to match.
+
 ## Deployment
 
 Every tag push deploys automatically. `release.yml`'s `deploy` job verifies both images' cosign

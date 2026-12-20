@@ -49,6 +49,7 @@ services:
       SMTP_URL: ${SMTP_URL}
       MAIL_FROM: ${MAIL_FROM}
       ADMIN_EMAILS: ${ADMIN_EMAILS}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-2}
     volumes:
       - wishlist-uploads:/data/uploads
     healthcheck:
