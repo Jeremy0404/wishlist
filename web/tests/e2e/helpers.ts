@@ -250,8 +250,8 @@ export async function addWishlistItem(
     notes?: string;
     priority?: number;
   },
-): Promise<any> {
-  const payload: any = {
+): Promise<{ id: string } & Record<string, unknown>> {
+  const payload = {
     title: item.title,
     url: item.url,
     price_eur: item.price,
