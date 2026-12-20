@@ -107,7 +107,21 @@ test("selects no reservation column beyond the caller's own count", async () => 
     "u.name",
     "w.created_at",
   ]);
-  assert.equal(recorded.raw.length, 2);
+  assert.equal(recorded.raw.length, 3);
+  assert.doesNotMatch(recorded.raw[2].sql, /reservations/);
+});
+
+test("counts the wishes new to the caller from the caller's own visit and join date", async () => {
+  const { db, recorded } = createFakeDb();
+
+  await listFamilyWishlists(db, "family-1", "user-1");
+
+  const newCount = recorded.raw[2];
+
+  assert.match(newCount.sql, /as new_count/);
+  assert.match(newCount.sql, /wishlist_visits[\s\S]*v\.viewer_user_id = \?/);
+  assert.match(newCount.sql, /family_memberships[\s\S]*m\.user_id = \?/);
+  assert.deepEqual(newCount.bindings, ["user-1", "user-1"]);
 });
 
 test("orders the listing by owner name", async () => {

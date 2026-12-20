@@ -14,6 +14,9 @@
           :class="state === 'other' && 'text-muted'"
         >
           <span class="min-w-0" data-test="item-title">{{ item.title }}</span>
+          <Tag v-if="isNew" variant="accent-2" class="flex-none" data-test="item-new">
+            {{ t("view.newTag") }}
+          </Tag>
           <template v-if="isFavorite(item.priority)">
             <Icon name="heart" :size="16" class="fill-current text-accent" />
             <span class="sr-only">{{ t("item.favorite") }}</span>
@@ -78,6 +81,7 @@
       :open="detailOpen"
       :item="item"
       :state="state"
+      :is-new="isNew"
       :busy="busy"
       @close="detailOpen = false"
       @reserve="reserveFromSheet"
@@ -91,6 +95,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import Button from "../ui/Button.vue";
 import Icon from "../ui/Icon.vue";
+import Tag from "../ui/Tag.vue";
 import ItemDetailSheet from "./ItemDetailSheet.vue";
 import ItemTile from "./ItemTile.vue";
 import { offerState } from "./offerState";
@@ -103,6 +108,7 @@ const props = defineProps<{
   item: ViewedItem;
   viewerId?: string;
   tone: string;
+  isNew?: boolean;
   busy?: boolean;
 }>();
 

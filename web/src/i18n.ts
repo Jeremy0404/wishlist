@@ -108,6 +108,10 @@ const fr = {
     lead: "Depuis ta dernière visite, il y a un peu de nouveau dans l’appli.",
     close: "Super, merci !",
     entries: {
+      newWishes: {
+        title: "Les nouvelles envies se repèrent",
+        body: "Dans Famille, tu vois combien d’envies chacun a ajoutées depuis ta dernière visite, et elles portent l’étiquette « Nouveau » dans sa liste.",
+      },
       itemSheet: {
         title: "Voir une envie en détail",
         body: "Touche le nom d’une envie pour voir sa photo en grand, sa note en entier et le lien vers le site. Et si tu appuies sur « Je l’offre » par erreur, un bouton « Annuler » apparaît en bas de l’écran.",
@@ -190,6 +194,7 @@ const fr = {
     wishCount: "{count} envie | {count} envies",
     noWish: "Pas encore d’envie",
     givingCount: "tu en offres {count}",
+    newCount: "{count} nouvelle | {count} nouvelles",
     locked: {
       message:
         "Ajoute encore {count} envie à ta liste pour voir celles de ta famille. | Ajoute encore {count} envies à ta liste pour voir celles de ta famille.",
@@ -217,6 +222,7 @@ const fr = {
     takenByOther: "Quelqu’un s’en occupe déjà",
     details: "Voir le détail de « {title} »",
     openSite: "Voir sur le site",
+    newTag: "Nouveau",
     filters: {
       label: "Filtrer les envies",
       all: "Toutes",

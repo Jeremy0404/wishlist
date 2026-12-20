@@ -95,7 +95,7 @@ test("news unseen since the last visit shows once, then stays closed", async ({ 
   const sheet = page.locator('[data-test="sheet"]');
   await expect(sheet.locator('[data-test="news-lead"]')).toBeVisible();
   await expect(sheet.locator('[data-test="news-entry"]').first()).toContainText(
-    "Voir une envie en détail",
+    "Les nouvelles envies se repèrent",
   );
 
   await sheet.locator('[data-test="news-close"]').click();
@@ -116,7 +116,7 @@ test("the account menu reads the latest news again", async ({ page }) => {
 
   const sheet = page.locator('[data-test="sheet"]');
   await expect(sheet.locator('[data-test="news-entry"]').first()).toContainText(
-    "Voir une envie en détail",
+    "Les nouvelles envies se repèrent",
   );
   await expect(sheet.locator('[data-test="news-lead"]')).toHaveCount(0);
 });

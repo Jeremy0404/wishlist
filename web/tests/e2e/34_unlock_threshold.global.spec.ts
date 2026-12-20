@@ -77,6 +77,7 @@ test("family lists open once the viewer's own list holds the admin's minimum", a
   expect(
     (await viewer.request.post(`/api/wishlists/items/${ownerWish.id}/reserve`)).status(),
   ).toBe(403);
+  expect((await viewer.request.post(`/api/wishlists/${ownerId}/visit`)).status()).toBe(403);
 
   await viewer.goto(`/wishlists/${ownerId}`);
   await expect(viewer.locator('[data-test="page-message"]')).toContainText(

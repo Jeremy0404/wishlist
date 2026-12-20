@@ -187,10 +187,12 @@ function rowAttributes(row: FamilyWishlist) {
 
 function summary(row: FamilyWishlist) {
   if (!row.item_count) return t("browse.noWish");
-  const wishes = t("browse.wishCount", row.item_count);
-  return row.reserved_by_me_count
-    ? `${wishes} · ${t("browse.givingCount", { count: row.reserved_by_me_count })}`
-    : wishes;
+  const parts = [t("browse.wishCount", row.item_count)];
+  // Nothing to discover behind a locked list: the row asks for wishes first.
+  if (row.new_count && !locked.value) parts.push(t("browse.newCount", row.new_count));
+  if (row.reserved_by_me_count)
+    parts.push(t("browse.givingCount", { count: row.reserved_by_me_count }));
+  return parts.join(" · ");
 }
 
 async function loadRows() {
