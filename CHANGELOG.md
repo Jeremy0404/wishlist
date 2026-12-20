@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.9.0](https://github.com/Jeremy0404/wishlist/compare/v0.8.0...v0.9.0) (2026-12-20)
+
+
+### Features
+
+* show which wishes are new since your last visit ([#191](https://github.com/Jeremy0404/wishlist/issues/191)) ([86f1007](https://github.com/Jeremy0404/wishlist/commit/86f1007f1ed1fd3620589ca98d24ef638b652a1c))
+
+
+### Bug Fixes
+
+* **api:** stop forged X-Forwarded-For from bypassing the login rate limit ([#189](https://github.com/Jeremy0404/wishlist/issues/189)) ([a904f99](https://github.com/Jeremy0404/wishlist/commit/a904f9964591a398f3948b5c0a23c5a2360150ee))
+
+
+### Miscellaneous
+
+* tidy api config and remove lint warnings ([#190](https://github.com/Jeremy0404/wishlist/issues/190)) ([c85c5b5](https://github.com/Jeremy0404/wishlist/commit/c85c5b567ba08e7e706e00d8472ba36ee723bc7f))
+
 ## [0.8.0](https://github.com/Jeremy0404/wishlist/compare/v0.7.1...v0.8.0) (2026-12-05)
 
 
