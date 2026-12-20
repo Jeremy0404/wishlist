@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { Knex } from "knex";
 import type { AddressInfo } from "node:net";
 
 import cookieParser from "cookie-parser";
@@ -50,7 +51,7 @@ function createFakeDb(tables: Record<string, Row[]>) {
         return matches[0];
       },
     };
-  }) as any;
+  }) as unknown as Knex;
 }
 
 function createUsersDb(rows: Row[]) {

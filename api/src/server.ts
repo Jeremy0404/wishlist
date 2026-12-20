@@ -14,6 +14,7 @@ import { pinoHttp } from "pino-http";
 import { notFoundHandler } from "./middleware/not-found.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { UPLOADS_ROUTE, uploadsDir } from "./uploads.js";
+import { trustProxyHops } from "./middleware/trust-proxy.js";
 
 const app = express();
 app.use(helmet());
@@ -32,7 +33,7 @@ app.use(
       return crypto.randomUUID();
     },
     customProps: (req, _res) => {
-      const userId = (req as any)?.user?.id;
+      const userId = (req as express.Request).user?.id;
       return {
         route: req.method + " " + req.url,
         userId,
@@ -62,12 +63,15 @@ app.use(
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    // Production serves the SPA and the API from one origin (nginx maps /api/),
+    // so this only matters when the Vite dev server calls the API directly.
+    origin: process.env.CORS_ORIGIN ?? "http://localhost:5173",
     credentials: true,
   }),
 );
 
-app.set("trust proxy", true);
+// A hop count, never `true`: see middleware/trust-proxy.ts.
+app.set("trust proxy", trustProxyHops());
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
@@ -93,5 +97,5 @@ app.use("/news", newsRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-const port = process.env.PORT ?? 3001;
+const port = process.env.PORT ?? 3000;
 app.listen(port, () => logger.info(`API on :${port}`));

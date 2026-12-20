@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { Knex } from "knex";
 
 import { ForbiddenError } from "./errors.js";
 import {
@@ -39,7 +40,7 @@ function createFakeDb({ threshold, wishCount }: { threshold: number; wishCount?:
       };
     }
     throw new Error(`Unexpected table ${table}`);
-  }) as any;
+  }) as unknown as Knex;
 }
 
 test("the missing wishes never go below zero", () => {
