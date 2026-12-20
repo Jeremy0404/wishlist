@@ -33,6 +33,8 @@ test("famille lists a member who has not added anything yet", async ({ browser }
   await expect(bobCard.locator("a")).toHaveCount(0);
 
   const carolCard = cards.filter({ hasText: "Carol Okafor" });
-  await expect(carolCard.locator('[data-test="browse-summary"]')).toHaveText("1 envie");
+  await expect(carolCard.locator('[data-test="browse-summary"]')).toHaveText(
+    "1 envie · 1 nouvelle",
+  );
   await expect(carolCard.locator('[data-test="wishlist-open"]')).toHaveCount(1);
 });

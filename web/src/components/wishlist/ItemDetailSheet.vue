@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import Button from "../ui/Button.vue";
 import Icon from "../ui/Icon.vue";
 import Sheet from "../ui/Sheet.vue";
+import Tag from "../ui/Tag.vue";
 import { itemImageSrc } from "../../utils/image";
 import { fmtEUR } from "../../utils/money";
 import { isFavorite } from "../../utils/favorite";
@@ -14,6 +15,7 @@ const props = defineProps<{
   open: boolean;
   item: ViewedItem;
   state: OfferState;
+  isNew?: boolean;
   busy?: boolean;
 }>();
 
@@ -42,9 +44,12 @@ const price = computed(() =>
     />
 
     <p
-      v-if="price || isFavorite(item.priority)"
-      class="mb-0 flex items-center gap-2 font-semibold"
+      v-if="price || isFavorite(item.priority) || isNew"
+      class="mb-0 flex flex-wrap items-center gap-2 font-semibold"
     >
+      <Tag v-if="isNew" variant="accent-2" data-test="item-detail-new">
+        {{ t("view.newTag") }}
+      </Tag>
       <span v-if="price" data-test="item-detail-price">{{ price }}</span>
       <span
         v-if="isFavorite(item.priority)"

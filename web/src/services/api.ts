@@ -217,6 +217,8 @@ export const api = {
     request<{ owner?: { name?: string }; items: ViewedItem[] }>(
       `/wishlists/${userId}`,
     ),
+  markVisited: (userId: string) =>
+    request(`/wishlists/${userId}/visit`, { method: "POST" }),
   reserve: (itemId: string) =>
     request(`/wishlists/items/${itemId}/reserve`, { method: "POST" }),
   unreserve: (itemId: string) =>

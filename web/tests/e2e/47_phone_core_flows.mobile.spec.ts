@@ -98,6 +98,28 @@ test("a wish's details open at phone width and Je l’offre works from there", a
   await expect(viewer.locator('[data-test="toast-action"]')).toBeInViewport();
 });
 
+test("a new wish's tag keeps the title and Je l’offre on screen at phone width", async ({
+  browser,
+}) => {
+  const { owner, viewer, ownerId } = await familyWithOwnerAndViewer(
+    browser,
+    "Phone New Wish Family",
+  );
+  const fresh = await addWishlistItem(owner, {
+    title: "Coffret de thés du monde en édition limitée",
+    priority: 1,
+  });
+
+  await viewer.goto(`/wishlists/${ownerId}`);
+  const card = viewer.locator(`[data-test="wishlist-item"][data-id="${fresh.id}"]`);
+
+  await expect(card.locator('[data-test="item-new"]')).toBeInViewport();
+  await expect(card.locator('[data-test="item-title"]')).toBeInViewport();
+  await expect(card.locator('[data-test="wishlist-reserve"]')).toBeInViewport();
+  const width = await viewer.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(viewer.viewportSize()!.width);
+});
+
 test("the bottom navigation moves between the own list and the family", async ({
   browser,
 }) => {

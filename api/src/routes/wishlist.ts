@@ -25,6 +25,7 @@ import {
   type ItemOwner,
 } from "../wishlist-items.js";
 import { refuseWhileListsLocked, unlockStatus } from "../unlock-threshold.js";
+import { NEW_COUNT, newItemIds, recordVisit } from "../wishlist-visits.js";
 
 const router = Router();
 
@@ -62,6 +63,7 @@ export async function listFamilyWishlists(
       "w.created_at",
       dbConn.raw(ITEM_COUNT),
       dbConn.raw(RESERVED_BY_ME_COUNT, [userId]),
+      dbConn.raw(NEW_COUNT, [userId, userId]),
     )
     .orderBy("u.name", "asc");
 }
@@ -100,6 +102,19 @@ export function listItemsWithReservations(dbConn: Knex, wishlistId: string) {
     )
     .where("i.wishlist_id", wishlistId)
     .orderBy("i.priority", "asc");
+}
+
+/** Another member's list, never the caller's own, and only once the caller
+ *  has enough wishes of their own to see the family's lists. */
+async function findRelativeWishlist(req: Express.Request, userId: string) {
+  if (userId === req.user!.id) throw new NotFoundError("wishlist not found");
+  await refuseWhileListsLocked(db, req.user!.id, req.familyId!);
+
+  const wl = await db("wishlists")
+    .where({ user_id: userId, family_id: req.familyId! })
+    .first();
+  if (!wl) throw new NotFoundError("wishlist not found");
+  return wl;
 }
 
 router.get(
@@ -261,21 +276,18 @@ router.get(
       module: "wishlist",
       action: "view-other",
     });
-    const { userId } = req.params;
-    if (userId === req.user!.id) throw new NotFoundError("wishlist not found");
-    await refuseWhileListsLocked(db, req.user!.id, req.familyId!);
-
-    const wl = await db("wishlists")
-      .where({ user_id: userId, family_id: req.familyId! })
-      .first();
-    if (!wl) throw new NotFoundError("wishlist not found");
+    const { userId } = req.params as { userId: string };
+    const wl = await findRelativeWishlist(req, userId);
 
     const owner = await db("users")
       .select("id", "name", "email")
       .where({ id: userId })
       .first();
 
-    const items = await listItemsWithReservations(db, wl.id);
+    const [items, fresh] = await Promise.all([
+      listItemsWithReservations(db, wl.id),
+      newItemIds(db, req.user!.id, wl.id),
+    ]);
 
     log.info(
       { wishlistId: wl.id, ownerId: owner?.id },
@@ -284,8 +296,29 @@ router.get(
     res.json({
       wishlist: wl,
       owner: owner ? { id: owner.id, name: owner.name } : null,
-      items,
+      items: items.map((item) => ({ ...item, is_new: fresh.has(item.id) })),
     });
+  }),
+);
+
+/** Opening a relative's list marks its wishes as seen. A separate call, so
+ *  the page can keep its tags for the whole visit. */
+router.post(
+  "/:userId/visit",
+  authRequired,
+  familyContext,
+  familyRequired,
+  asyncHandler(async (req, res) => {
+    const log = getRequestLogger(req, {
+      module: "wishlist",
+      action: "visit-other",
+    });
+    const { userId } = req.params as { userId: string };
+    const wl = await findRelativeWishlist(req, userId);
+
+    await recordVisit(db, req.user!.id, wl.id);
+    log.info({ wishlistId: wl.id }, "Recorded visit to member's wishlist");
+    res.status(204).end();
   }),
 );
 

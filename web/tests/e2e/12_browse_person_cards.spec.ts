@@ -46,8 +46,9 @@ test("browse shows a card per member with counts, and invites inline", async ({
   await expect(alexaCard.locator('[data-test="browse-summary"]')).toHaveText(
     "4 envies · tu en offres 2",
   );
+  // Carol joined after Bob: all her wishes are new to him
   await expect(carolCard.locator('[data-test="browse-summary"]')).toHaveText(
-    "3 envies",
+    "3 envies · 3 nouvelles",
   );
 
   // Bob's own list is not a card here

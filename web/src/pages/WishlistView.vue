@@ -43,6 +43,7 @@
       >
         <PersonWishlistItem
           :item="it"
+          :is-new="newIds.has(it.id)"
           :viewer-id="auth.user?.id"
           :tone="toneFor(it.id)"
           :busy="busy.has(it.id)"
@@ -100,6 +101,10 @@ const HTTP_CONFLICT = 409;
 
 const busy = ref(new Set<string>());
 
+/** Taken from the first load only: the visit is recorded right after it, and
+ *  the reload after each offer must not clear the tags mid-visit. */
+const newIds = ref(new Set<string>());
+
 const FILTERS_FROM = 6;
 const UNPRICED_LAST = Number.POSITIVE_INFINITY;
 const filter = ref<GiftFilter>("all");
@@ -128,6 +133,7 @@ async function load() {
     const list = await api.viewWishlist(props.userId);
     ownerName.value = list.owner?.name ?? "";
     items.value = list.items ?? [];
+    if (!loaded.value) rememberNewAndMarkVisited(items.value);
     loaded.value = true;
   } catch (e) {
     if (e instanceof ApiError && e.status === HTTP_FORBIDDEN) locked.value = true;
@@ -136,6 +142,12 @@ async function load() {
   } finally {
     loading.value = false;
   }
+}
+
+/** A failed visit is silent: the tags simply come back next time. */
+function rememberNewAndMarkVisited(firstItems: ViewedItem[]) {
+  newIds.value = new Set(firstItems.filter((it) => it.is_new).map((it) => it.id));
+  api.markVisited(props.userId).catch(() => {});
 }
 
 function failureMessage(e: unknown) {

@@ -35,6 +35,8 @@ export interface FamilyWishlist {
   created_at?: string | null;
   item_count: number;
   reserved_by_me_count: number;
+  /** Wishes added since the viewer last opened this list. */
+  new_count: number;
 }
 
 /** An empty string clears a field; leaving it out keeps the current value. */
@@ -79,6 +81,8 @@ export interface ViewedItem extends OwnItem {
   reserver_user_id?: string | null;
   reserver_name?: string | null;
   reservation_status?: ReservationStatus | null;
+  /** Added since the viewer last opened this list. */
+  is_new?: boolean;
 }
 
 export interface AdminMember {

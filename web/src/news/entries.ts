@@ -6,6 +6,7 @@ export type NewsEntry = {
 
 /** Newest first. `publishedOn` is the release day, as `YYYY-MM-DD`. */
 export const NEWS_ENTRIES: readonly NewsEntry[] = [
+  { id: "newWishes", publishedOn: "2026-12-20" },
   { id: "itemSheet", publishedOn: "2026-12-05" },
 ];
 
