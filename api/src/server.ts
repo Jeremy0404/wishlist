@@ -14,6 +14,7 @@ import { pinoHttp } from "pino-http";
 import { notFoundHandler } from "./middleware/not-found.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { UPLOADS_ROUTE, uploadsDir } from "./uploads.js";
+import { trustProxyHops } from "./middleware/trust-proxy.js";
 
 const app = express();
 app.use(helmet());
@@ -67,7 +68,8 @@ app.use(
   }),
 );
 
-app.set("trust proxy", true);
+// A hop count, never `true`: see middleware/trust-proxy.ts.
+app.set("trust proxy", trustProxyHops());
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
