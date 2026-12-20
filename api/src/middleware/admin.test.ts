@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { Knex } from "knex";
 import type { AddressInfo } from "node:net";
 
 import cookieParser from "cookie-parser";
@@ -32,7 +33,7 @@ function createUsersDb(emails: Record<string, string | null>) {
         return id in emails ? { email: emails[id] } : undefined;
       },
     };
-  }) as any;
+  }) as unknown as Knex;
 }
 
 async function withServer(

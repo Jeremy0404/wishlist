@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { Knex } from "knex";
 import type { AddressInfo } from "node:net";
 
 import express from "express";
@@ -22,7 +23,7 @@ function createFakeDb({ hasMembershipCreatedAt, users, memberships }: FakeDbDeps
 
   const orderByFields: string[] = [];
 
-  const db = (table: string) => {
+  const from = (table: string) => {
     if (table !== "family_memberships as fm") throw new Error(`Unexpected table ${table}`);
 
     const query = {
@@ -68,15 +69,16 @@ function createFakeDb({ hasMembershipCreatedAt, users, memberships }: FakeDbDeps
     return query;
   };
 
-  db.schema = {
-    async hasColumn(table: string, column: string) {
-      return hasMembershipCreatedAt && table === "family_memberships" && column === "created_at";
+  const db = Object.assign(from, {
+    schema: {
+      async hasColumn(table: string, column: string) {
+        return hasMembershipCreatedAt && table === "family_memberships" && column === "created_at";
+      },
     },
-  } as any;
+    raw,
+  });
 
-  db.raw = raw as any;
-
-  return { db: db as any, orderByFields };
+  return { db: db as unknown as Knex, orderByFields };
 }
 
 test("generates a code with sanitized uppercase prefix and random suffix", () => {
